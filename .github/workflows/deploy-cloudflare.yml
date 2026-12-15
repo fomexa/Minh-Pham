@@ -1,9 +1,8 @@
-name: Deploy The Art of Living to Cloudflare Workers
+name: Deploy The Art of Living to Cloudflare Workers (API token, manual fallback)
 
+# Normal deploys come from Cloudflare Workers Builds (Cloudflare's GitHub connection), which needs no tokens.
+# This manual workflow is a fallback that deploys with CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID repository secrets.
 on:
-  push:
-    branches: [main, claude/optimistic-cannon-roe9rx]
-    paths: ['the-art-of-living/**', '.github/workflows/deploy-cloudflare.yml']
   workflow_dispatch:
 
 concurrency:
@@ -13,9 +12,6 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: the-art-of-living
     steps:
       - uses: actions/checkout@v4
       - name: Check Cloudflare secrets
@@ -32,15 +28,10 @@ jobs:
           node-version: 20
           cache: npm
           cache-dependency-path: the-art-of-living/package-lock.json
-      - run: npm ci
-      - name: Build
-        run: npm run build
+      - name: Build and deploy (wrangler.jsonc runs the build)
+        run: npx --yes wrangler@4 deploy
         env:
-          # Optional, browser-safe values. Set them in Settings → Secrets and variables → Actions → Variables.
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
-      - name: Deploy to Cloudflare Workers
-        run: npx wrangler deploy
-        env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

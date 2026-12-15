@@ -2,19 +2,24 @@
 
 ## Apps
 
-| App | Folder | Hosting |
+| App | Folder | Live URL |
 |---|---|---|
-| The Art of Living (bilingual personal life PWA) | [`the-art-of-living/`](the-art-of-living/) | Cloudflare Workers: `https://the-art-of-living.<your-subdomain>.workers.dev` |
+| The Art of Living (bilingual personal life PWA) | [`the-art-of-living/`](the-art-of-living/) | https://the-art-of-living.fabers.workers.dev (after the Cloudflare setup below) |
 
-## Deployment (Cloudflare Workers)
+## Deployment: GitHub → Cloudflare Workers Builds
 
-Every push that touches `the-art-of-living/` runs `.github/workflows/deploy-cloudflare.yml`: it builds the Vite app and runs `wrangler deploy` (config: `the-art-of-living/wrangler.jsonc`).
+Cloudflare's GitHub connection builds and deploys on every push to the default branch. `wrangler.jsonc` (repo root) holds everything: it installs and builds the Vite app, then serves `the-art-of-living/dist` as static assets.
 
-One-time setup, in **Settings → Secrets and variables → Actions → Secrets**:
+One-time setup in Cloudflare (dash.cloudflare.com → Workers & Pages → Create application → From Git repository → Continue with GitHub → `fomexa/Minh-Pham`):
 
-| Secret | Where to get it |
+| Field | Value |
 |---|---|
-| `CLOUDFLARE_API_TOKEN` | Cloudflare dashboard → My Profile → API Tokens → Create Token → template **Edit Cloudflare Workers** |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → Workers & Pages → Account ID (right sidebar) |
+| Project / Worker name | `the-art-of-living` (must equal `"name"` in `wrangler.jsonc`) |
+| Build command | *(empty)* |
+| Deploy command | `npx wrangler deploy` |
+| Root directory / path | `/` |
+| Build variables | none (optional: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` to enable sign-in) |
 
-GitHub Pages is kept as a manual alternative (`deploy-pages.yml`).
+To change the URL, rename the Worker in both places: `wrangler.jsonc` `"name"` and Worker → Settings → General → Name.
+
+Fallbacks (manual, Actions tab): `deploy-cloudflare.yml` (API-token deploy) and `deploy-pages.yml` (GitHub Pages).
