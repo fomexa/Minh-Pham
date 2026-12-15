@@ -2,7 +2,7 @@
 // `wrangler deploy` first runs build.command (installs deps and builds the Vite app), then uploads the-art-of-living/dist.
 // Live URL: https://<name>.<account-subdomain>.workers.dev. The Worker name in the Cloudflare dashboard must equal "name".
 {
-  "name": "the-art-of-living",
+  "name": "mindfulness",
   "compatibility_date": "2025-09-01",
   "build": {
     "command": "npm ci --prefix the-art-of-living && npm run build --prefix the-art-of-living"

@@ -4,7 +4,7 @@
 
 | App | Folder | Live URL |
 |---|---|---|
-| The Art of Living (bilingual personal life PWA) | [`the-art-of-living/`](the-art-of-living/) | https://the-art-of-living.fabers.workers.dev (after the Cloudflare setup below) |
+| The Art of Living (bilingual personal life PWA) | [`the-art-of-living/`](the-art-of-living/) | https://mindfulness.fomexa.workers.dev (after the Cloudflare setup below) |
 
 ## Deployment: GitHub → Cloudflare Workers Builds
 
@@ -14,7 +14,7 @@ One-time setup in Cloudflare (dash.cloudflare.com → Workers & Pages → Create
 
 | Field | Value |
 |---|---|
-| Project / Worker name | `the-art-of-living` (must equal `"name"` in `wrangler.jsonc`) |
+| Project / Worker name | `mindfulness` (must equal `"name"` in `wrangler.jsonc`) |
 | Build command | *(empty)* |
 | Deploy command | `npx wrangler deploy` |
 | Root directory / path | `/` |
