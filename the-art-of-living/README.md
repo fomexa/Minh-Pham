@@ -71,10 +71,12 @@ The Edge Function validates the signed-in Supabase user, accepts one message and
 - [x] Add PWA manifest, service worker shell cache, and app icon
 - [ ] Add automated tests and production deployment pipeline
 
-## Deployment (GitHub Pages)
+## Deployment (Cloudflare Workers)
 
-The frontend is deployed by `.github/workflows/deploy-pages.yml` at the repository root. It builds with `BASE_PATH=/<repo-name>/` so the app works under `https://<owner>.github.io/<repo-name>/`.
+`.github/workflows/deploy-cloudflare.yml` (repository root) builds the app and runs `wrangler deploy` on every push. Wrangler config: `wrangler.jsonc` (static assets from `dist/`, single-page-app fallback).
 
-- One-time: **Settings → Pages → Source: GitHub Actions**.
-- Optional: add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository **Variables** (Settings → Secrets and variables → Actions → Variables) to enable sign-in on the live site, and add the Pages URL to Supabase Auth → URL Configuration → Redirect URLs.
+- One-time: add the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets (see the root README).
+- Manual deploy from your computer: `npx wrangler login`, then `npm run deploy`.
+- Optional: add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository **Variables** to enable sign-in on the live site, and add the workers.dev URL to Supabase Auth → URL Configuration → Redirect URLs.
 - The Supabase database, Edge Function and OpenAI key are not deployed by this workflow; see the sections above.
+- GitHub Pages alternative: `deploy-pages.yml` (manual run; builds with `BASE_PATH=/<repo-name>/`).

@@ -1,9 +1,8 @@
 name: Deploy The Art of Living to GitHub Pages
 
+# Manual only: the app is deployed to Cloudflare Workers (deploy-cloudflare.yml).
+# To use GitHub Pages instead, set Settings → Pages → Source to "GitHub Actions" and run this from the Actions tab.
 on:
-  push:
-    branches: [main, claude/optimistic-cannon-roe9rx]
-    paths: ['the-art-of-living/**', '.github/workflows/deploy-pages.yml']
   workflow_dispatch:
 
 permissions:
